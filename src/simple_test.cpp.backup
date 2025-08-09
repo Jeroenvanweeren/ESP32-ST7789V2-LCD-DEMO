@@ -1,0 +1,66 @@
+#include <Arduino.h>
+#include <TFT_eSPI.h>
+#include <SPI.h>
+
+TFT_eSPI tft = TFT_eSPI();
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000);
+  Serial.println("=== Simple ST7789V2 Test ===");
+  
+  // Turn on backlight
+  pinMode(15, OUTPUT);
+  digitalWrite(15, HIGH);
+  Serial.println("Backlight ON");
+  
+  // Initialize display
+  Serial.println("Initializing display...");
+  tft.init();
+  
+  // Try different rotations
+  for(int rotation = 0; rotation < 4; rotation++) {
+    Serial.printf("Testing rotation %d\n", rotation);
+    tft.setRotation(rotation);
+    
+    // Fill with different colors
+    tft.fillScreen(TFT_RED);
+    delay(500);
+    tft.fillScreen(TFT_GREEN);
+    delay(500);
+    tft.fillScreen(TFT_BLUE);
+    delay(500);
+    tft.fillScreen(TFT_BLACK);
+    delay(500);
+  }
+  
+  // Set back to portrait and draw test pattern
+  tft.setRotation(0);
+  tft.fillScreen(TFT_BLACK);
+  
+  // Draw test pattern
+  for(int i = 0; i < 10; i++) {
+    tft.drawRect(i*10, i*10, 200-i*20, 260-i*20, TFT_WHITE);
+    delay(200);
+  }
+  
+  Serial.println("Test pattern complete");
+}
+
+void loop() {
+  // Breathing effect on backlight
+  static int brightness = 0;
+  static int direction = 1;
+  
+  brightness += direction * 5;
+  if(brightness >= 255) {
+    brightness = 255;
+    direction = -1;
+  } else if(brightness <= 50) {
+    brightness = 50;
+    direction = 1;
+  }
+  
+  analogWrite(15, brightness);
+  delay(50);
+}

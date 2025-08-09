@@ -1,0 +1,5 @@
+{
+  "name": "TFT_eSPI_Setup",
+  "description": "Custom TFT_eSPI configuration for ST7789V2 display",
+  "version": "1.0.0"
+}
